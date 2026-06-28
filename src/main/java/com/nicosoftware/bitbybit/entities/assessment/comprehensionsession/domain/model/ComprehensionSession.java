@@ -8,6 +8,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import com.nicosoftware.bitbybit.entities.assessment.comprehension.domain.ComprehensionGroup;
 import com.nicosoftware.bitbybit.entities.assessment.comprehension.domain.ComprehensionType;
+import com.nicosoftware.bitbybit.entities.assessment.reading.domain.model.SupportedLanguage;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -44,6 +45,11 @@ public class ComprehensionSession {
     @Column(name = "comprehension_type", columnDefinition = "comprehension_type")
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private ComprehensionType comprehensionType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language", columnDefinition = "supported_language")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    private SupportedLanguage language;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "comprehension_group_id", nullable = false)

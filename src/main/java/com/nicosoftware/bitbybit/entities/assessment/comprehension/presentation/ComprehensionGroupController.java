@@ -73,6 +73,6 @@ public class ComprehensionGroupController {
 
         return new ComprehensionGroupResponse(group.getId(), group.getReadingContentId(),
                 group.getTitle(), group.getStimulusText(), group.getStimulusAudioUrl(),
-                group.getComprehensionType(), questionResponses);
+                group.getComprehensionType(), group.getLanguage(), questionResponses);
     }
 }

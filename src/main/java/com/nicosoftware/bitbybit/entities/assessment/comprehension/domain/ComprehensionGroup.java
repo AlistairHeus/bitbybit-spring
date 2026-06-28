@@ -7,6 +7,7 @@ import com.nicosoftware.bitbybit.entities.assessment.comprehension.presentation.
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import com.nicosoftware.bitbybit.entities.assessment.reading.domain.model.SupportedLanguage;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -48,6 +49,11 @@ public class ComprehensionGroup {
     @Column(name = "comprehension_type")
     private ComprehensionType comprehensionType;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language", columnDefinition = "supported_language")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    private SupportedLanguage language;
+
     @OneToMany(mappedBy = "comprehensionGroup", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("displayOrder ASC")
     private List<ComprehensionQuestion> questions = new ArrayList<>();
@@ -62,12 +68,13 @@ public class ComprehensionGroup {
     }
 
     public void updateDetails(UUID readingContentId, String title, String stimulusText,
-            String stimulusAudioUrl, ComprehensionType comprehensionType) {
+            String stimulusAudioUrl, ComprehensionType comprehensionType, SupportedLanguage language) {
         this.readingContentId = readingContentId;
         this.title = title;
         this.stimulusText = stimulusText;
         this.stimulusAudioUrl = stimulusAudioUrl;
         this.comprehensionType = comprehensionType;
+        this.language = language != null ? language : SupportedLanguage.EN;
     }
 
     public void updateQuestions(List<UpdateComprehensionGroupRequest.QuestionRequest> inboundQuestions) {

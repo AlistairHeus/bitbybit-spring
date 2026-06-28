@@ -38,8 +38,14 @@ public class ComprehensionSessionController {
             @RequestPart("session_data") CreateComprehensionSessionRequest request,
             MultipartHttpServletRequest servletRequest) {
 
-        ComprehensionSession session = sessionService.collectSessionData(request, servletRequest.getFileMap());
-        return ResponseEntity.ok(mapToResponse(session));
+        try {
+            ComprehensionSession session = sessionService.collectSessionData(request, servletRequest.getFileMap());
+            return ResponseEntity.ok(mapToResponse(session));
+        } catch (Exception e) {
+            System.err.println("=== COMPREHENSION DATA COLLECTION FAILED ===");
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     @GetMapping("/{sessionId}")
@@ -97,6 +103,7 @@ public class ComprehensionSessionController {
                 session.getComprehensionType(),
                 session.getComprehensionGroup().getId(),
                 session.getComprehensionGroup().getTitle(),
+                session.getLanguage(),
                 attemptResponses);
     }
 }

@@ -32,7 +32,7 @@ public class ComprehensionGroupService {
     public ComprehensionGroup createGroup(CreateComprehensionGroupRequest request) {
         ComprehensionGroup group = new ComprehensionGroup();
         group.updateDetails(request.readingContentId(), request.title(), request.stimulusText(),
-                request.stimulusAudioUrl(), request.comprehensionType());
+                request.stimulusAudioUrl(), request.comprehensionType(), request.language());
 
         if (request.questions() != null) {
             request.questions().forEach(q -> group.addQuestion(q.questionText(), q.expectedAnswer()));
@@ -46,7 +46,7 @@ public class ComprehensionGroupService {
         ComprehensionGroup group = getById(id);
 
         group.updateDetails(request.readingContentId(), request.title(), request.stimulusText(),
-                request.stimulusAudioUrl(), request.comprehensionType());
+                request.stimulusAudioUrl(), request.comprehensionType(), request.language());
 
         group.updateQuestions(request.questions());
 
