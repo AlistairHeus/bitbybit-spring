@@ -3,7 +3,6 @@ package com.nicosoftware.bitbybit.entities.assessment.comprehension.domain;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import com.nicosoftware.bitbybit.entities.assessment.comprehension.presentation.dto.UpdateComprehensionGroupRequest;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -77,39 +76,5 @@ public class ComprehensionGroup {
         this.language = language != null ? language : SupportedLanguage.EN;
     }
 
-    public void updateQuestions(List<UpdateComprehensionGroupRequest.QuestionRequest> inboundQuestions) {
-        if (this.questions == null) {
-            this.questions = new ArrayList<>();
-        }
 
-        if (inboundQuestions == null || inboundQuestions.isEmpty()) {
-            this.questions.clear();
-            return;
-        }
-
-        List<ComprehensionQuestion> updatedList = new ArrayList<>();
-        int runningOrder = 1;
-
-        for (int i = 0; i < inboundQuestions.size(); i++) {
-            var dto = inboundQuestions.get(i);
-
-            if (i < this.questions.size()) {
-                ComprehensionQuestion existing = this.questions.get(i);
-                existing.setQuestionText(dto.questionText());
-                existing.setExpectedAnswer(dto.expectedAnswer());
-                existing.setDisplayOrder(runningOrder++);
-                updatedList.add(existing);
-            } else {
-                ComprehensionQuestion newQ = new ComprehensionQuestion();
-                newQ.setQuestionText(dto.questionText());
-                newQ.setExpectedAnswer(dto.expectedAnswer());
-                newQ.setDisplayOrder(runningOrder++);
-                newQ.setComprehensionGroup(this);
-                updatedList.add(newQ);
-            }
-        }
-
-        this.questions.clear();
-        this.questions.addAll(updatedList);
-    }
 }

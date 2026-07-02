@@ -55,9 +55,6 @@ public class ReadingContentService {
         content.updateDetails(request.title(), request.description(), request.contentType(),
                 request.language(), request.rawText(), request.grade());
 
-        // Delegate smart merging logic to the aggregate root
-        content.updateItems(request.items());
-
         return readingContentRepository.save(content);
     }
 }

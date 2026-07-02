@@ -7,6 +7,6 @@ import com.nicosoftware.bitbybit.entities.assessment.reading.domain.model.Suppor
 public record CreateReadingContentRequest(String title, String description,
         ReadingContentType contentType, SupportedLanguage language, String rawText, Short grade,
         List<ItemRequest> items) {
-    public record ItemRequest(String text, List<String> accepted, List<String> rejected) {
+    public record ItemRequest(String text, String mediaUrl, List<String> accepted, List<String> rejected) {
     }
 }

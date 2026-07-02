@@ -15,4 +15,6 @@ public interface ComprehensionGroupRepository {
     Page<ComprehensionGroup> findAll(Pageable pageable);
 
     void deleteById(UUID id);
+
+    boolean existsById(UUID id);
 }

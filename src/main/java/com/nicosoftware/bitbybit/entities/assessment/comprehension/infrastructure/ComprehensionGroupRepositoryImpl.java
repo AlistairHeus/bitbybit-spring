@@ -37,4 +37,8 @@ public class ComprehensionGroupRepositoryImpl implements ComprehensionGroupRepos
         jpaRepository.deleteById(id);
     }
 
+    @Override
+    public boolean existsById(UUID id) {
+        return jpaRepository.existsById(id);
+    }
 }

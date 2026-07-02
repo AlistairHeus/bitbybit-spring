@@ -48,8 +48,6 @@ public class ComprehensionGroupService {
         group.updateDetails(request.readingContentId(), request.title(), request.stimulusText(),
                 request.stimulusAudioUrl(), request.comprehensionType(), request.language());
 
-        group.updateQuestions(request.questions());
-
         return groupRepository.save(group);
     }
 

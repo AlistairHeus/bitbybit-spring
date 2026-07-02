@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.UUID;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import com.nicosoftware.bitbybit.entities.assessment.reading.presentation.dto.UpdateReadingContentRequest;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -59,13 +58,14 @@ public class ReadingContent {
     @OrderBy("display_order ASC")
     private List<ReadingContentItem> items;
 
-    public void addItem(String text, List<String> accepted, List<String> rejected) {
+    public void addItem(String text, String mediaUrl, List<String> accepted, List<String> rejected) {
         if (this.items == null) {
             this.items = new ArrayList<>();
         }
 
         ReadingContentItem item = new ReadingContentItem();
         item.setText(text);
+        item.setMediaUrl(mediaUrl);
         item.setAccepted(accepted);
         item.setRejected(rejected);
         item.setDisplayOrder(this.items.size() + 1);
@@ -74,45 +74,6 @@ public class ReadingContent {
         this.items.add(item);
     }
 
-    public void updateItems(List<UpdateReadingContentRequest.UpdateItemRequest> inboundItems) {
-        if (this.items == null) {
-            this.items = new ArrayList<>();
-        }
-
-        if (inboundItems == null || inboundItems.isEmpty()) {
-            this.items.clear();
-            return;
-        }
-
-        List<ReadingContentItem> updatedList = new ArrayList<>();
-        int runningOrder = 1;
-
-        for (int i = 0; i < inboundItems.size(); i++) {
-            var dto = inboundItems.get(i);
-
-            if (i < this.items.size()) {
-                // Update the existing item at this index (preserves its UUID!)
-                ReadingContentItem existingItem = this.items.get(i);
-                existingItem.setText(dto.text());
-                existingItem.setAccepted(dto.accepted());
-                existingItem.setRejected(dto.rejected());
-                existingItem.setDisplayOrder(runningOrder++);
-                updatedList.add(existingItem);
-            } else {
-                // The array got bigger, so create a new item
-                ReadingContentItem newItem = new ReadingContentItem();
-                newItem.setText(dto.text());
-                newItem.setAccepted(dto.accepted());
-                newItem.setRejected(dto.rejected());
-                newItem.setDisplayOrder(runningOrder++);
-                newItem.setReadingContent(this);
-                updatedList.add(newItem);
-            }
-        }
-
-        this.items.clear();
-        this.items.addAll(updatedList);
-    }
 
     public void updateDetails(String title, String description, ReadingContentType contentType,
             SupportedLanguage language, String rawText, Short grade) {

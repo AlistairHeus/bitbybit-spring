@@ -2,6 +2,7 @@ package com.nicosoftware.bitbybit.entities.assessment.reading.domain.model;
 
 import java.util.List;
 import java.util.UUID;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -32,6 +33,9 @@ public class ReadingContentItem {
 
     @Column(nullable = false)
     private String text;
+
+    @Column(name = "media_url")
+    private String mediaUrl;
 
     @Column(name = "accepted", columnDefinition = "text[]")
     private List<String> accepted;

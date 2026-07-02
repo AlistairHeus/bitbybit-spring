@@ -25,7 +25,6 @@ import com.nicosoftware.bitbybit.entities.assessment.reading.presentation.dto.Re
 import com.nicosoftware.bitbybit.entities.assessment.reading.presentation.dto.UpdateReadingContentRequest;
 import lombok.RequiredArgsConstructor;
 
-
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/reading-contents")
@@ -43,8 +42,7 @@ public class ReadingContentController {
         @GetMapping
         public ResponseEntity<Page<ReadingContentResponse>> getReadingContents(
                         ReadingContentQueryParams queryParams,
-                        @PageableDefault(page = 0, size = 20, sort = "createdAt",
-                                        direction = Sort.Direction.ASC) Pageable pageable) {
+                        @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC) Pageable pageable) {
 
                 Page<ReadingContent> domainPage = readingContentService
                                 .getReadingContentsByFilter(queryParams, pageable);
@@ -60,7 +58,7 @@ public class ReadingContentController {
                                 request.language(), request.rawText(), request.grade());
 
                 if (request.items() != null) {
-                        request.items().forEach(item -> content.addItem(item.text(),
+                        request.items().forEach(item -> content.addItem(item.text(), item.mediaUrl(),
                                         item.accepted(), item.rejected()));
                 }
 
@@ -72,11 +70,9 @@ public class ReadingContentController {
         public ResponseEntity<ReadingContentResponse> updateReadingContent(@PathVariable UUID id,
                         @RequestBody UpdateReadingContentRequest request) {
 
-                ReadingContent updatedContent =
-                                readingContentService.updateReadingContent(id, request);
+                ReadingContent updatedContent = readingContentService.updateReadingContent(id, request);
                 return ResponseEntity.ok(mapToResponse(updatedContent));
         }
-
 
         @DeleteMapping("/{id}")
         public ResponseEntity<Void> deleteReadingContent(@PathVariable UUID id) {
@@ -84,12 +80,10 @@ public class ReadingContentController {
                 return ResponseEntity.noContent().build();
         }
 
-
-
         private ReadingContentResponse mapToResponse(ReadingContent content) {
                 var itemResponses = content.getItems().stream()
                                 .map(item -> new ReadingContentItemResponse(item.getId(),
-                                                item.getDisplayOrder(), item.getText(),
+                                                item.getDisplayOrder(), item.getText(), item.getMediaUrl(),
                                                 item.getAccepted(), item.getRejected()))
                                 .toList();
 
