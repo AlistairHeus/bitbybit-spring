@@ -40,6 +40,9 @@ public class ComprehensionSessionService {
     public ComprehensionSession collectSessionData(CreateComprehensionSessionRequest request,
             Map<String, MultipartFile> files) {
 
+        if (request == null || request.comprehensionGroupId() == null) {
+            throw new ResourceNotFoundException("Comprehension group ID must not be null when collecting comprehension session data.");
+        }
         ComprehensionGroup group = groupRepository.findById(request.comprehensionGroupId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Comprehension group not found with ID: " + request.comprehensionGroupId()));

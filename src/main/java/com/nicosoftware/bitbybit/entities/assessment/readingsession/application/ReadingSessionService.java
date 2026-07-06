@@ -31,6 +31,9 @@ public class ReadingSessionService {
     public void collectReadingData(MultipartFile audioFile, CreateReadingSessionRequest request) {
         String savedPath = storageStrategy.store(audioFile, request.sessionId());
 
+        if (request == null || request.readingContentId() == null) {
+            throw new ResourceNotFoundException("Reading content ID must not be null when collecting reading session data.");
+        }
         ReadingContent content = readingContentRepository.findById(request.readingContentId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Reading content not found with ID: " + request.readingContentId()));
